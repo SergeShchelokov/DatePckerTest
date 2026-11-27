@@ -53,7 +53,7 @@ const dayClass=d=>{
 </script>
 <template><section class="pane" ref="base" :aria-label="side==='start'?'Начало периода':'Конец периода'" @pointerover="track" @pointerleave="emit('hover',null)" @focusin="track" @focusout="emit('hover',null)">
 <h2>{{side==='start'?'Начало периода':'Конец периода'}}</h2>
-<VueDatePicker ref="calendar" inline multi-dates focus-start-date arrow-navigation :transitions="false" :locale="ru" :week-start="1" :day-names="['Пн','Вт','Ср','Чт','Пт','Сб','Вс']" :model-value="selection" :start-date="openingMonth" :min-date="minDate" :year-range="[1900,2100]" :time-config="{enableTimePicker:false}" :config="{monthChangeOnScroll:false}" :action-row="{showSelect:false,showCancel:false,showPreview:false}" :ui="{dayClass}" auto-apply @update-month-year="visible=$event" @date-click="pickDay">
+<VueDatePicker ref="calendar" inline six-weeks="append" multi-dates focus-start-date arrow-navigation :transitions="false" :locale="ru" :week-start="1" :day-names="['Пн','Вт','Ср','Чт','Пт','Сб','Вс']" :model-value="selection" :start-date="openingMonth" :min-date="minDate" :year-range="[1900,2100]" :time-config="{enableTimePicker:false}" :config="{monthChangeOnScroll:false}" :action-row="{showSelect:false,showCancel:false,showPreview:false}" :ui="{dayClass}" auto-apply @update-month-year="visible=$event" @date-click="pickDay">
 <template #day="{day,date}"><span :data-day="stamp(date)">{{day}}</span></template>
 <template #month-year="s"><div class="calnav">
 <div v-for="k in ['month','year']" :key="k" class="navgroup">
